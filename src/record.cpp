@@ -62,12 +62,15 @@ Record Record::create(Record::Flags flags)
     return record;
 }
 
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 static std::wstring_convert<std::codecvt_utf8_utf16<wchar_t>,wchar_t>& utf8_utf16_converter() {
     static I::StaticCheck sc;
     assert(sc.value && "utf8_utf16_converter: static data already deleted!");
     static thread_local std::wstring_convert<std::codecvt_utf8_utf16<wchar_t>,wchar_t> converter;
     return converter;
 }
+#pragma GCC diagnostic pop
 
 void Record::appendMessage(const wchar_t* msg, size_t len, size_t width, char padding)
 {
