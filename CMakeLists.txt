@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 PROJECT(alog LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
 
 option(ALOG_ENABLE_TESTS             "ALog: Enable tests" OFF)
 option(ALOG_ENABLE_BENCHMARK         "ALog: Enable benchmark" OFF)
